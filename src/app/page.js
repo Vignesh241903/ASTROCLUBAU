@@ -174,7 +174,7 @@ export default function HomePage() {
             {[
               { label: "Club Heritage", value: "2018", sub: "Founded at CEG (Est. 1794)" },
               { label: "Flagship Events", value: `${EVENTS.length}`, sub: "Spaceweek, AGNI & Techofes" },
-              { label: "2026 Crew", value: `${TEAM_MEMBERS.length}`, sub: "Advisor & Domain Executives" },
+              { label: "2026 Crew", value: `${TEAM_MEMBERS.length}`, sub: "Core Leadership & Executives" },
               { label: "Peak Turnout", value: "200+", sub: "Daily Planetarium & Optics Guests" },
             ].map((stat, i) => (
               <Reveal

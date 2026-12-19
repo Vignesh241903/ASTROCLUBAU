@@ -28,7 +28,7 @@ export const SOCIAL_LINKS = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/astro-club-au-31aa2834a/",
+    href: "https://www.linkedin.com/in/astroclub-au-31aa2834a/",
   },
   {
     name: "Linktree",

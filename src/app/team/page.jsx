@@ -15,7 +15,7 @@ export default function TeamPage() {
         tag="CREW MANIFEST · 2026"
         title="Our"
         accent="Team"
-        description="Faculty advisor, core leadership, and domain executives steering observational astronomy and outreach at CEG."
+        description="Core leadership and domain executives steering observational astronomy and outreach at CEG."
         statLabel="Active Crew"
         statValue={`${filtered.length}`}
         statMeta={group === "All" ? "2026 Roster" : `Division: ${group}`}
@@ -67,18 +67,30 @@ export default function TeamPage() {
               <SpotlightCard className="lumen-tile rounded-[18px] h-full">
                 <article className="h-full flex flex-col">
                   <div className="relative aspect-square bg-[#05060f] overflow-hidden frame-zoom">
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 photo-veil" />
-                    {member.advisor && (
-                      <span className="absolute top-3.5 left-3.5 instrument-tag">
-                        FACULTY ADVISOR
-                      </span>
-                    )}
+                    <div
+                      className="w-full h-full"
+                      style={
+                        member.imageScale
+                          ? {
+                              transform: `scale(${member.imageScale})`,
+                              transformOrigin: member.imageOrigin || "center",
+                            }
+                          : undefined
+                      }
+                    >
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        loading="lazy"
+                        style={
+                          member.imagePosition
+                            ? { objectPosition: member.imagePosition }
+                            : undefined
+                        }
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="absolute inset-0 photo-veil pointer-events-none" />
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>

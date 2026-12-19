@@ -1,14 +1,5 @@
 export const TEAM_MEMBERS = [
   {
-    name: "Dr. A. Suresh Babu",
-    position: "Club Advisor",
-    group: "Leadership",
-    advisor: true,
-    tagline:
-      "Faculty Coordinator guiding Astroclub AU's academic collaborations and student research.",
-    image: "/images/team/clubadvisor.jpg",
-  },
-  {
     name: "Muthusankar A K",
     position: "President",
     group: "Leadership",
@@ -65,6 +56,17 @@ export const TEAM_MEMBERS = [
     group: "Operations & Outreach",
     tagline: "Likes to interact, but mostly ends up being the silent one.",
     image: "/images/team/team2026/Nithish_Kumar.jpeg",
+    imageScale: 1.65,
+    imageOrigin: "57% 55%",
+    imagePosition: "57% 55%",
+  },
+  {
+    name: "Dinesh M",
+    position: "QAC Executive",
+    group: "Operations & Outreach",
+    tagline: "Space is to place as eternity is to time",
+    image: "/images/team/team2026/Dinesh.jpeg",
+    imagePosition: "50% 25%",
   },
   {
     name: "Lohitt Ashwin V",
@@ -73,13 +75,6 @@ export const TEAM_MEMBERS = [
     tagline:
       "Electrical engineer in training, professional Googler retired because ChatGPT got hired",
     image: "/images/team/team2026/Lohit_Ashwin.jpg",
-  },
-  {
-    name: "Dinesh M",
-    position: "QAC Executive",
-    group: "Operations & Outreach",
-    tagline: "Space is to place as eternity is to time",
-    image: "/images/team/team2026/Dinesh.jpeg",
   },
   {
     name: "Suhalya Sha S",
