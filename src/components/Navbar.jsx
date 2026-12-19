@@ -7,6 +7,13 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/data/site";
 import { FlipLabel } from "@/components/MotionPrimitives";
 
+function isNavActive(pathname, link) {
+  const current = (pathname || "/").toLowerCase();
+  const target = link.toLowerCase();
+  if (target === "/") return current === "/";
+  return current === target || current.startsWith(`${target}/`);
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -43,10 +50,7 @@ export default function Navbar() {
           className="hidden lg:flex items-center gap-1 h-[50px] px-2 rounded-full bg-[#090b16]/75 backdrop-blur-xl border border-[#98c0ef]/22 shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(216,236,248,0.22),0_0_28px_rgba(152,192,239,0.08)]"
         >
           {NAV_ITEMS.map((item) => {
-            const active =
-              item.link === "/"
-                ? pathname === "/"
-                : pathname?.toLowerCase().startsWith(item.link.toLowerCase());
+            const active = isNavActive(pathname, item.link);
             return (
               <Link
                 key={item.link}
@@ -102,10 +106,7 @@ export default function Navbar() {
             className="lg:hidden relative bg-[#070811]/95 backdrop-blur-xl border-y border-[#1b1e2a] px-6 py-5 space-y-2"
           >
             {NAV_ITEMS.map((item, idx) => {
-              const active =
-                item.link === "/"
-                  ? pathname === "/"
-                  : pathname?.toLowerCase().startsWith(item.link.toLowerCase());
+              const active = isNavActive(pathname, item.link);
               return (
                 <motion.div
                   key={item.link}
