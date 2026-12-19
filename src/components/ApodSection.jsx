@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Calendar, ExternalLink } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Calendar, ExternalLink, RefreshCw } from "lucide-react";
 import { Reveal, SpotlightCard } from "@/components/MotionPrimitives";
 
 export default function ApodSection() {
@@ -8,30 +8,24 @@ export default function ApodSection() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  useEffect(() => {
-    const apiKey = process.env.NEXT_PUBLIC_NASA_API_KEY || "DEMO_KEY";
-    let cancelled = false;
-    async function load() {
-      try {
-        const res = await fetch(`https://api.nasa.gov/planetary/apod?api_key=${apiKey}`);
-        if (!res.ok) throw new Error("APOD fetch failed");
-        const data = await res.json();
-        if (!cancelled) {
-          setApodData(data);
-          setLoading(false);
-        }
-      } catch {
-        if (!cancelled) {
-          setError(true);
-          setLoading(false);
-        }
-      }
+  const loadApod = useCallback(async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      const res = await fetch("/api/apod");
+      if (!res.ok) throw new Error("APOD fetch failed");
+      const data = await res.json();
+      setApodData(data);
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
     }
-    load();
-    return () => {
-      cancelled = true;
-    };
   }, []);
+
+  useEffect(() => {
+    loadApod();
+  }, [loadApod]);
 
   if (loading) {
     return (
@@ -92,7 +86,7 @@ export default function ApodSection() {
             <div>
               <span className="instrument-tag inline-flex items-center gap-2 mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#98c0ef] animate-pulse" />
-                NASA APOD · LIVE FEED
+                {apodData.fallback ? "OBSERVATORY ARCHIVE · FALLBACK" : "NASA APOD · LIVE FEED"}
               </span>
               <h3 className="font-display font-medium text-2xl sm:text-3xl text-[#d8ecf8] leading-[1.08] tracking-[-0.02em]">
                 {apodData.title}
@@ -108,17 +102,29 @@ export default function ApodSection() {
               </p>
             </div>
 
-            {apodData.hdurl && (
-              <div className="mt-6 pt-5 border-t border-[#1b1e2a]">
-                <a
-                  href={apodData.hdurl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lumen-capsule h-10 px-5 rounded-full inline-flex items-center gap-2 font-mono text-xs uppercase"
-                >
-                  <span>Inspect HD Frame</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#98c0ef]" />
-                </a>
+            {(apodData.hdurl || apodData.fallback) && (
+              <div className="mt-6 pt-5 border-t border-[#1b1e2a] flex flex-wrap gap-3">
+                {apodData.hdurl && (
+                  <a
+                    href={apodData.hdurl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lumen-capsule h-10 px-5 rounded-full inline-flex items-center gap-2 font-mono text-xs uppercase"
+                  >
+                    <span>Inspect HD Frame</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#98c0ef]" />
+                  </a>
+                )}
+                {apodData.fallback && (
+                  <button
+                    type="button"
+                    onClick={loadApod}
+                    className="lumen-capsule h-10 px-5 rounded-full inline-flex items-center gap-2 font-mono text-xs uppercase"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5 text-[#98c0ef]" />
+                    <span>Retry Live Feed</span>
+                  </button>
+                )}
               </div>
             )}
           </div>
