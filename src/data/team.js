@@ -6,6 +6,8 @@ export const TEAM_MEMBERS = [
     tagline:
       "My life is basically a black hole... everyone has theories, but nobody knows what's actually going on not even me...",
     image: "/images/team/team2026/Muthu_sankar.jpeg",
+    imageScale: 1.85,
+    imageOrigin: "37% 0%",
   },
   {
     name: "Abdullah Jahufar",
@@ -13,6 +15,8 @@ export const TEAM_MEMBERS = [
     group: "Leadership",
     tagline: "c'est la vie, but make it martian",
     image: "/images/team/team2026/Abdullah.jpg",
+    imageScale: 2.2,
+    imageOrigin: "47% 81%",
   },
   {
     name: "Kannan S A",
@@ -21,6 +25,8 @@ export const TEAM_MEMBERS = [
     tagline:
       "Talkative in the comfortable groups, sometimes what I talk won't be understood by others, either so stupid or so intelligent!",
     image: "/images/team/team2026/Kannan.jpeg",
+    imageScale: 1.45,
+    imageOrigin: "34% 50%",
   },
   {
     name: "Nitesh Ananth K T",
@@ -35,6 +41,8 @@ export const TEAM_MEMBERS = [
     group: "Technical & Projects",
     tagline: "I don't chase people—I just let gravity do the work.",
     image: "/images/team/team2026/Mohit-Shyam.jpg",
+    imageScale: 1.2,
+    imageOrigin: "14% 0%",
   },
   {
     name: "Sanjay Kumar E",
@@ -42,6 +50,7 @@ export const TEAM_MEMBERS = [
     group: "Technical & Projects",
     tagline: "My location is always accurate. My life plans? Not so much.",
     image: "/images/team/team2026/Sanjay_kumar.jpeg",
+    imagePosition: "50% 0%",
   },
   {
     name: "Meghanath Vishwa M",
@@ -56,9 +65,8 @@ export const TEAM_MEMBERS = [
     group: "Operations & Outreach",
     tagline: "Likes to interact, but mostly ends up being the silent one.",
     image: "/images/team/team2026/Nithish_Kumar.jpeg",
-    imageScale: 1.65,
-    imageOrigin: "57% 55%",
-    imagePosition: "57% 55%",
+    imageScale: 2,
+    imageOrigin: "100% 88%",
   },
   {
     name: "Dinesh M",
@@ -75,6 +83,8 @@ export const TEAM_MEMBERS = [
     tagline:
       "Electrical engineer in training, professional Googler retired because ChatGPT got hired",
     image: "/images/team/team2026/Lohit_Ashwin.jpg",
+    imageScale: 2.6,
+    imageOrigin: "53% 76%",
   },
   {
     name: "Suhalya Sha S",
@@ -90,6 +100,8 @@ export const TEAM_MEMBERS = [
     group: "Operations & Outreach",
     tagline: "romba thooram poiten, full ah mudichitu thaan thirumbi varuven",
     image: "/images/team/team2026/Siddesh.jpeg",
+    imageScale: 1.4,
+    imageOrigin: "82% 40%",
   },
   {
     name: "Pranav R N",
@@ -113,6 +125,8 @@ export const TEAM_MEMBERS = [
     group: "Technical & Projects",
     tagline: "Runtime Alert: Curiosity thread consuming 99% CPU on low battery.",
     image: "/images/team/team2026/Rohith_kanna.png",
+    imageScale: 1.8,
+    imageOrigin: "68% 0%",
   },
 ];
 
