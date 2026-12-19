@@ -19,11 +19,14 @@ async function fetchApod(apiKey, dateStr) {
   if (dateStr) params.set("date", dateStr);
 
   const res = await fetch(`https://api.nasa.gov/planetary/apod?${params.toString()}`, {
+    signal: AbortSignal.timeout(3000),
     next: { revalidate: 3600 },
   });
 
   if (!res.ok) {
-    throw new Error(`NASA APOD HTTP ${res.status}`);
+    const err = new Error(`NASA APOD HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
   }
   return res.json();
 }
@@ -41,18 +44,27 @@ export async function GET() {
         "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
       },
     });
-  } catch {
-    // Retry with yesterday's UTC date in case today's APOD hasn't published yet
-    try {
-      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-      const data = await fetchApod(apiKey, yesterday);
-      return NextResponse.json(data, {
-        headers: {
-          "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
-        },
-      });
-    } catch {
-      return NextResponse.json(FALLBACK_APOD, { status: 200 });
+  } catch (err) {
+    // Only retry yesterday's UTC date when today's APOD isn't published yet (404)
+    if (err?.status === 404) {
+      try {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        const data = await fetchApod(apiKey, yesterday);
+        return NextResponse.json(data, {
+          headers: {
+            "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
+          },
+        });
+      } catch {
+        // Fall through to cached fallback
+      }
     }
+
+    return NextResponse.json(FALLBACK_APOD, {
+      status: 200,
+      headers: {
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
+      },
+    });
   }
 }
