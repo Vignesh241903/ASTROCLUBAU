@@ -37,7 +37,7 @@ export const metadata = {
   description:
     "Official website of Astroclub AU at College of Engineering, Guindy (Anna University). Stargazing nights, Spaceweek events, student projects, monthly newsletters, and NASA APOD.",
   icons: {
-    icon: "/images/astrologo-circle.png",
+    icon: [{ url: "/images/astrologo-circle.svg", type: "image/svg+xml" }],
   },
 };
 

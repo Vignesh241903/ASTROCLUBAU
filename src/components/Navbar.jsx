@@ -30,9 +30,9 @@ export default function Navbar() {
         {/* Identity */}
         <Link href="/" className="inline-flex items-center gap-3.5 group shrink-0">
           <img
-            src="/images/astrologo-circle.png"
+            src="/images/astrologo-circle.svg"
             alt="Astroclub AU"
-            className="w-10 h-10 rounded-full border border-[#98c0ef]/45 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:border-[#d8ecf8]"
+            className="w-10 h-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex flex-col">
             <span className="font-display font-medium text-base sm:text-[17px] tracking-[-0.02em] text-[#d8ecf8]">
