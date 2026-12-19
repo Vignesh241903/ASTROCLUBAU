@@ -6,10 +6,10 @@ import { MinimalClock, Reveal, TextMaskReveal } from "@/components/MotionPrimiti
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 bg-[#070811]/78 backdrop-blur-md border-t border-[#1b1e2a] pt-20 sm:pt-28 pb-12">
+    <footer className="relative z-10 bg-[#070811]/78 backdrop-blur-md border-t border-[#1b1e2a] pt-14 sm:pt-20 pb-10">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Design 3 Monumental Mixed-Type Closing Sign-Off */}
-        <div className="pb-16 sm:pb-24 border-b border-[#1b1e2a]">
+        <div className="pb-10 sm:pb-14 border-b border-[#1b1e2a]">
           <Reveal y={14}>
             <div className="font-mono text-xs uppercase tracking-[0.16em] text-[#81899b] mb-4">
               College of Engineering, Guindy · Anna University
@@ -26,7 +26,7 @@ export default function Footer() {
         </div>
 
         {/* Middle Row: Utility Columns + Design 3 Minimal Hand-Only Clocks */}
-        <div className="py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <Reveal delay={0.05} className="lg:col-span-4 space-y-4">
             <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#81899b]">
               Observatory Base

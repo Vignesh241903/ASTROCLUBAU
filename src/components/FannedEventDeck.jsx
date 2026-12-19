@@ -14,7 +14,7 @@ export default function FannedEventDeck() {
   const next = () => setActive((i) => (i + 1) % deck.length);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
       {/* Left Narrative */}
       <Reveal direction="right" y={28} className="lg:col-span-5 space-y-6">
         <span className="instrument-tag inline-block">FIELD ARCHIVE · 2024–25</span>
@@ -69,7 +69,7 @@ export default function FannedEventDeck() {
         direction="left"
         y={28}
         delay={0.12}
-        className="lg:col-span-7 relative h-[460px] sm:h-[500px] flex items-center justify-center"
+        className="lg:col-span-7 relative h-[450px] sm:h-[470px] flex items-center justify-center"
       >
         {deck.map((ev, idx) => {
           const offset = (idx - active + deck.length) % deck.length;

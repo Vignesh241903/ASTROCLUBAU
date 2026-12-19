@@ -4,7 +4,7 @@ const FALLBACK_APOD = {
   title: "Aurora Borealis & Night Sky Archive",
   date: null,
   explanation:
-    "Live NASA Astronomy Picture of the Day is temporarily rate-limited or unreachable right now. Add a free NASA API key (NEXT_PUBLIC_NASA_API_KEY or NASA_API_KEY) from api.nasa.gov to enable uninterrupted daily feeds.",
+    "NASA's Astronomy Picture of the Day server is temporarily unavailable (upstream 503). Displaying Astroclub AU's curated night-sky archive until the live feed resumes.",
   media_type: "image",
   url: "/images/aurora.jpg",
   hdurl: null,

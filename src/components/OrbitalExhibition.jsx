@@ -37,8 +37,8 @@ export default function OrbitalExhibition() {
   const stage = STAGES[idx];
 
   return (
-    <div className="relative py-20 sm:py-28 overflow-hidden bg-transparent">
-      {/* Giant Atlas Motion 10vw background process verb */}
+    <div className="relative py-10 sm:py-14 overflow-hidden bg-transparent">
+      {/* Giant Atlas Motion background process verb */}
       <AnimatePresence mode="wait">
         <motion.div
           key={stage.verb}
@@ -47,14 +47,14 @@ export default function OrbitalExhibition() {
           exit={{ opacity: 0, y: -24 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-4 right-6 font-display font-medium text-[20vw] sm:text-[13vw] leading-none tracking-[-0.04em] text-[#98c0ef]/[0.06]"
+          className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 right-6 font-display font-medium text-[18vw] sm:text-[11vw] leading-none tracking-[-0.04em] text-[#98c0ef]/[0.06]"
         >
           {stage.verb}
         </motion.div>
       </AnimatePresence>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left: Stage controls + Corner-marked explanation */}
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center gap-2">
@@ -101,7 +101,7 @@ export default function OrbitalExhibition() {
 
           {/* Right: Exploded Isometric Orbital SVG (Atlas Motion + Design 1 Circuit Glow) */}
           <div className="lg:col-span-7 flex items-center justify-center">
-            <div className="relative w-full max-w-[520px] aspect-square flex items-center justify-center">
+            <div className="relative w-full max-w-[360px] sm:max-w-[410px] aspect-square flex items-center justify-center">
               <svg
                 viewBox="0 0 420 420"
                 className="w-full h-full"

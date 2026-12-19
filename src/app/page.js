@@ -38,7 +38,7 @@ export default function HomePage() {
       {/* 1. SUSPENDED SPECIMEN OPENING — Tight, bold, zero dead space */}
       <section
         ref={heroRef}
-        className="relative min-h-[84vh] pt-24 pb-12 flex flex-col justify-between overflow-hidden"
+        className="relative min-h-[78vh] pt-24 pb-10 flex flex-col justify-between overflow-hidden"
       >
         {/* Ambient Conic Blue Spotlight */}
         <div
@@ -167,10 +167,10 @@ export default function HomePage() {
       </section>
 
       {/* 2. RULED STAT CELLS */}
-      <section id="metrics" className="py-16 sm:py-20">
+      <section id="metrics" className="py-10 sm:py-14">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
           <RuledEyebrow align="left">Measured Footprint</RuledEyebrow>
-          <div className="mt-8 grid grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 lg:grid-cols-4">
             {[
               { label: "Club Heritage", value: "2018", sub: "Founded at CEG (Est. 1794)" },
               { label: "Flagship Events", value: `${EVENTS.length}`, sub: "Spaceweek, AGNI & Techofes" },
@@ -181,7 +181,7 @@ export default function HomePage() {
                 key={stat.label}
                 delay={i * 0.08}
                 blur
-                className="border-l border-[#1b1e2a] px-5 sm:px-7 py-5 min-h-[190px] flex flex-col justify-between"
+                className="border-l border-[#1b1e2a] px-5 sm:px-7 py-4 min-h-[145px] flex flex-col justify-between"
               >
                 <span className="lumen-capsule self-start px-3 py-1 rounded-full font-mono text-[10px] uppercase">
                   {stat.label}
@@ -204,16 +204,16 @@ export default function HomePage() {
       <OrbitalExhibition />
 
       {/* 4. FANNED EDITORIAL CARD DECK */}
-      <section className="py-16 sm:py-24">
+      <section className="py-10 sm:py-14">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
           <FannedEventDeck />
         </div>
       </section>
 
       {/* 5. LIVE NASA APOD */}
-      <section id="apod" className="py-16 sm:py-22">
+      <section id="apod" className="py-10 sm:py-14">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+          <div className="text-center max-w-2xl mx-auto mb-8 space-y-3">
             <RuledEyebrow>Daily Observatory Feed</RuledEyebrow>
             <TextMaskReveal delay={0.05}>
               <h2 className="font-display font-medium text-4xl sm:text-6xl leading-[1.02] lumen-heading">
@@ -227,9 +227,9 @@ export default function HomePage() {
       </section>
 
       {/* 6. CLOSING CHOICE PAIR */}
-      <section className="py-16 sm:py-24">
+      <section className="py-10 sm:py-16">
         <div className="max-w-[1080px] mx-auto px-6 sm:px-10">
-          <div className="text-center mb-10 space-y-3">
+          <div className="text-center mb-8 space-y-3">
             <RuledEyebrow>Next Destinations</RuledEyebrow>
             <TextMaskReveal delay={0.05}>
               <h2 className="font-display font-normal text-3xl sm:text-5xl leading-[1.1] lumen-heading">
@@ -243,7 +243,7 @@ export default function HomePage() {
               <SpotlightCard className="lumen-glass rounded-[28px] h-full">
                 <Link
                   href="/newsletter"
-                  className="p-8 sm:p-10 min-h-[260px] flex flex-col justify-between group h-full"
+                  className="p-7 sm:p-9 min-h-[210px] flex flex-col justify-between group h-full"
                 >
                   <div className="flex items-center justify-between">
                     <span className="instrument-tag">{NEWSLETTERS.length} EDITIONS</span>
@@ -265,7 +265,7 @@ export default function HomePage() {
               <SpotlightCard className="lumen-glass rounded-[28px] h-full">
                 <Link
                   href="/projects"
-                  className="p-8 sm:p-10 min-h-[260px] flex flex-col justify-between group h-full"
+                  className="p-7 sm:p-9 min-h-[210px] flex flex-col justify-between group h-full"
                 >
                   <div className="flex items-center justify-between">
                     <span className="instrument-tag">10 SHOWCASES</span>
