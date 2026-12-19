@@ -71,14 +71,6 @@ export const TEAM_MEMBERS = [
     imageOrigin: "100% 88%",
   },
   {
-    name: "Dinesh M",
-    position: "QAC Executive",
-    group: "Operations & Outreach",
-    tagline: "Space is to place as eternity is to time",
-    image: "/images/team/team2026/Dinesh.jpeg",
-    imagePosition: "50% 25%",
-  },
-  {
     name: "Lohitt Ashwin V",
     position: "Workshops Executive",
     group: "Technical & Projects",
@@ -87,6 +79,14 @@ export const TEAM_MEMBERS = [
     image: "/images/team/team2026/Lohit_Ashwin.jpg",
     imageScale: 2.6,
     imageOrigin: "53% 76%",
+  },
+  {
+    name: "Dinesh M",
+    position: "QAC Executive",
+    group: "Operations & Outreach",
+    tagline: "Space is to place as eternity is to time",
+    image: "/images/team/team2026/Dinesh.jpeg",
+    imagePosition: "50% 25%",
   },
   {
     name: "Suhalya Sha S",
