@@ -36,8 +36,8 @@ export const TEAM_MEMBERS = [
     tagline:
       "Electrical engineer in training, professional Googler retired because ChatGPT got hired",
     image: "/images/team/team2026/Lohit_Ashwin.jpg",
-    imageScale: 2.6,
-    imageOrigin: "53% 76%",
+    imageScale: 1.45,
+    imageOrigin: "60% 47%",
   },
   {
     name: "Dinesh M",
