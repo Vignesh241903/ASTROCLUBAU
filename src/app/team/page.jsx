@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Linkedin } from "lucide-react";
 import { TEAM_GROUPS, TEAM_MEMBERS } from "@/data/team";
 import { PageHeader, SpotlightCard } from "@/components/MotionPrimitives";
 
@@ -94,12 +95,28 @@ export default function TeamPage() {
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <h2 className="font-display font-medium text-xl text-[#d8ecf8]">
-                        {member.name}
-                      </h2>
-                      <p className="mt-1 font-mono text-[11px] uppercase text-[#98c0ef]">
-                        {member.position}
-                      </p>
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h2 className="font-display font-medium text-xl text-[#d8ecf8]">
+                            {member.name}
+                          </h2>
+                          <p className="mt-1 font-mono text-[11px] uppercase text-[#98c0ef]">
+                            {member.position}
+                          </p>
+                        </div>
+                        {member.linkedin && (
+                          <a
+                            href={member.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${member.name} on LinkedIn`}
+                            title={`${member.name} on LinkedIn`}
+                            className="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1b1e2a] text-[#98c0ef] transition-colors hover:border-[#98c0ef] hover:text-[#d8ecf8]"
+                          >
+                            <Linkedin className="w-4 h-4" />
+                          </a>
+                        )}
+                      </div>
                       {member.tagline && (
                         <p className="mt-3 text-sm text-[#9da7ba] italic leading-relaxed">
                           &ldquo;{member.tagline}&rdquo;

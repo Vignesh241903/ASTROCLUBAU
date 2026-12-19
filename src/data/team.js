@@ -6,6 +6,7 @@ export const TEAM_MEMBERS = [
     tagline:
       "My life is basically a black hole... everyone has theories, but nobody knows what's actually going on not even me...",
     image: "/images/team/team2026/Muthu_sankar.jpeg",
+    linkedin: "https://www.linkedin.com/in/muthusankarak",
     imageScale: 1.85,
     imageOrigin: "37% 0%",
   },
@@ -15,6 +16,7 @@ export const TEAM_MEMBERS = [
     group: "Leadership",
     tagline: "c'est la vie, but make it martian",
     image: "/images/team/team2026/Abdullah.jpg",
+    linkedin: "https://www.linkedin.com/in/abdullah-jahufar",
     imageScale: 2.2,
     imageOrigin: "47% 81%",
   },
